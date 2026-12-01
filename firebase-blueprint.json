@@ -1,0 +1,383 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student or administrator profile, board/class preferences, subscription tier, and learning progress summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Display name of the student or admin." },
+        "email": { "type": "string", "description": "Verified Google account email." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL." },
+        "selectedClass": { "type": "integer", "description": "School class from 1 to 12." },
+        "selectedBoard": { "type": "string", "enum": ["CBSE", "Bihar Board"], "description": "Selected education board." },
+        "preferredLanguage": { "type": "string", "enum": ["English", "Hindi"], "description": "Preferred study medium." },
+        "role": { "type": "string", "enum": ["student", "admin"], "description": "Access role managed by admins." },
+        "subscriptionTier": { "type": "string", "enum": ["free", "premium"], "description": "Active subscription tier." },
+        "dailyGoalMinutes": { "type": "integer", "description": "Daily study goal in minutes." },
+        "todayStudiedMinutes": { "type": "integer", "description": "Minutes studied today." },
+        "streakDays": { "type": "integer", "description": "Consecutive learning streak days." },
+        "totalXp": { "type": "integer", "description": "Cumulative learning XP." },
+        "leaderboardOptIn": { "type": "boolean", "description": "Whether the student opted into the privacy-friendly leaderboard." },
+        "earnedBadges": { "type": "array", "description": "List of unlocked achievement badge IDs (max 25)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "selectedClass",
+        "selectedBoard",
+        "preferredLanguage",
+        "role",
+        "subscriptionTier",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Bookmarked study note reference for a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "noteId": { "type": "string" },
+        "title": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "classNumber": { "type": "integer" },
+        "board": { "type": "string", "enum": ["CBSE", "Bihar Board"] },
+        "language": { "type": "string", "enum": ["English", "Hindi"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "noteId", "title", "subjectName", "classNumber", "board", "language", "createdAt"]
+    },
+    "VideoProgress": {
+      "title": "VideoProgress",
+      "description": "Playback progress and completion tracking for a video lesson.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "title": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "lastPositionMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "videoId", "title", "subjectId", "chapterId", "lastPositionMs", "durationMs", "completed", "createdAt", "updatedAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Immutable mock test attempt submitted by a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "testId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "classNumber": { "type": "integer" },
+        "board": { "type": "string", "enum": ["CBSE", "Bihar Board"] },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "unansweredCount": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "timeTakenSeconds": { "type": "integer" },
+        "selectedAnswers": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "testId",
+        "testTitle",
+        "subjectId",
+        "subjectName",
+        "classNumber",
+        "board",
+        "totalQuestions",
+        "correctCount",
+        "wrongCount",
+        "unansweredCount",
+        "percentage",
+        "timeTakenSeconds",
+        "selectedAnswers",
+        "createdAt"
+      ]
+    },
+    "DailyActivity": {
+      "title": "DailyActivity",
+      "description": "Daily learning minutes and completed study actions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "minutesStudied": { "type": "integer" },
+        "notesRead": { "type": "integer" },
+        "videosWatched": { "type": "integer" },
+        "questionsSolved": { "type": "integer" },
+        "testsCompleted": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "minutesStudied", "notesRead", "videosWatched", "questionsSolved", "testsCompleted", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Privacy-friendly leaderboard summary when student opts in.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayAlias": { "type": "string" },
+        "selectedClass": { "type": "integer" },
+        "selectedBoard": { "type": "string", "enum": ["CBSE", "Bihar Board"] },
+        "averageScore": { "type": "number" },
+        "testsCompleted": { "type": "integer" },
+        "totalXp": { "type": "integer" },
+        "optIn": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayAlias", "selectedClass", "selectedBoard", "averageScore", "testsCompleted", "totalXp", "optIn", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic subject for a specific class and board.",
+      "type": "object",
+      "properties": {
+        "classNumber": { "type": "integer" },
+        "board": { "type": "string", "enum": ["CBSE", "Bihar Board", "Both"] },
+        "name": { "type": "string" },
+        "nameHindi": { "type": "string" },
+        "description": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "popular": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classNumber", "board", "name", "nameHindi", "description", "iconKey", "popular", "published", "createdAt", "updatedAt"]
+    },
+    "Chapter": {
+      "title": "Chapter",
+      "description": "Chapter belonging to a subject with topic outline.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "classNumber": { "type": "integer" },
+        "board": { "type": "string", "enum": ["CBSE", "Bihar Board", "Both"] },
+        "chapterNumber": { "type": "integer" },
+        "title": { "type": "string" },
+        "titleHindi": { "type": "string" },
+        "summary": { "type": "string" },
+        "topics": { "type": "array" },
+        "premium": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "classNumber", "board", "chapterNumber", "title", "titleHindi", "summary", "topics", "premium", "published", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Chapter-wise study notes, key points, Q&A, and optional PDF link.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "classNumber": { "type": "integer" },
+        "board": { "type": "string", "enum": ["CBSE", "Bihar Board", "Both"] },
+        "language": { "type": "string", "enum": ["English", "Hindi"] },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "keyPoints": { "type": "array" },
+        "shortAnswers": { "type": "array" },
+        "longAnswers": { "type": "array" },
+        "importantQuestions": { "type": "array" },
+        "pdfUrl": { "type": "string" },
+        "premium": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "chapterId", "subjectName", "chapterTitle", "classNumber", "board", "language", "title", "summary", "keyPoints", "shortAnswers", "longAnswers", "importantQuestions", "premium", "published", "createdAt", "updatedAt"]
+    },
+    "VideoLesson": {
+      "title": "VideoLesson",
+      "description": "Chapter-wise video lecture metadata and stream link.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "classNumber": { "type": "integer" },
+        "board": { "type": "string", "enum": ["CBSE", "Bihar Board", "Both"] },
+        "language": { "type": "string", "enum": ["English", "Hindi"] },
+        "title": { "type": "string" },
+        "instructorName": { "type": "string" },
+        "description": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "premium": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "chapterId", "subjectName", "chapterTitle", "classNumber", "board", "language", "title", "instructorName", "description", "videoUrl", "durationSeconds", "premium", "published", "createdAt", "updatedAt"]
+    },
+    "QuestionItem": {
+      "title": "QuestionItem",
+      "description": "Practice question (MCQ, Short Answer, or Long Answer) with explanation.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "classNumber": { "type": "integer" },
+        "board": { "type": "string", "enum": ["CBSE", "Bihar Board", "Both"] },
+        "language": { "type": "string", "enum": ["English", "Hindi"] },
+        "questionType": { "type": "string", "enum": ["MCQ", "SHORT", "LONG"] },
+        "questionText": { "type": "string" },
+        "options": { "type": "array" },
+        "correctOptionIndex": { "type": "integer" },
+        "modelAnswer": { "type": "string" },
+        "explanation": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "premium": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "chapterId", "subjectName", "classNumber", "board", "language", "questionType", "questionText", "options", "correctOptionIndex", "modelAnswer", "explanation", "difficulty", "premium", "published", "createdAt", "updatedAt"]
+    },
+    "MockTest": {
+      "title": "MockTest",
+      "description": "Timed mock test blueprint for a class and board.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "classNumber": { "type": "integer" },
+        "board": { "type": "string", "enum": ["CBSE", "Bihar Board", "Both"] },
+        "language": { "type": "string", "enum": ["English", "Hindi"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "questionCount": { "type": "integer" },
+        "premium": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "subjectName", "classNumber", "board", "language", "title", "description", "durationMinutes", "questionCount", "premium", "published", "createdAt", "updatedAt"]
+    },
+    "MockTestQuestion": {
+      "title": "MockTestQuestion",
+      "description": "MCQ question inside a mock test.",
+      "type": "object",
+      "properties": {
+        "orderIndex": { "type": "integer" },
+        "questionText": { "type": "string" },
+        "options": { "type": "array" },
+        "correctOptionIndex": { "type": "integer" },
+        "explanation": { "type": "string" }
+      },
+      "required": ["orderIndex", "questionText", "options", "correctOptionIndex", "explanation"]
+    },
+    "SubscriptionRequest": {
+      "title": "SubscriptionRequest",
+      "description": "Student request for Premium plan activation pending billing setup or admin approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "planType": { "type": "string", "enum": ["monthly", "yearly"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "planType", "status", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student and admin user profiles."
+    },
+    "/users/{userId}/bookmarks/{noteId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Saved study note bookmarks per student."
+    },
+    "/users/{userId}/video_progress/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoProgress" },
+      "description": "Video playback resume position and completion status per student."
+    },
+    "/users/{userId}/test_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Immutable mock test attempts and scores per student."
+    },
+    "/users/{userId}/daily_activity/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyActivity" },
+      "description": "Daily study progress metrics per student."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Opt-in privacy-friendly student leaderboard entries."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Editable subjects catalog for Classes 1-12 across CBSE and Bihar Board."
+    },
+    "/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/Chapter" },
+      "description": "Editable chapters catalog linked to subjects."
+    },
+    "/study_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Editable chapter-wise study notes in English and Hindi."
+    },
+    "/video_lessons/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoLesson" },
+      "description": "Editable chapter-wise video lessons."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionItem" },
+      "description": "Editable question bank items (MCQ, Short, Long)."
+    },
+    "/mock_tests/{testId}": {
+      "schema": { "$ref": "#/entities/MockTest" },
+      "description": "Editable mock test headers."
+    },
+    "/mock_tests/{testId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/MockTestQuestion" },
+      "description": "MCQ items inside a mock test."
+    },
+    "/subscription_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRequest" },
+      "description": "Student subscription upgrade requests managed by admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized admin UIDs."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ARYA 2.O",
+  "description": "Native Android educational app for Classes 1 to 12 (CBSE & Bihar Board) with study notes, video lectures, question banks, mock tests, analytics, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
