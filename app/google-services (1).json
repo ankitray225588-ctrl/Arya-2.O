@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "908949497245",
+    "project_id": "arya-2-o",
+    "storage_bucket": "arya-2-o.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:908949497245:android:abab0d05d96d77f71e3b74",
+        "android_client_info": {
+          "package_name": "com.aistudio.aryaedu.kxpqrm"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "908949497245-27mdtbqme2iep1kisqg45vk3t1e954et.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAY1Jj2OHfPUrptFG0tHsfrdX2Vh8pN8XM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "908949497245-27mdtbqme2iep1kisqg45vk3t1e954et.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
