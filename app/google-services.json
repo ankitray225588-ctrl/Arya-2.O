@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "908949497245-8rvnqrjv6gbo24praelqhue00k8hn6k6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.aryaedu.kxpqrm",
+            "certificate_hash": "679b84d9e34326f258c29fe9f3ed6a804c0af400"
+          }
+        },
+        {
           "client_id": "908949497245-27mdtbqme2iep1kisqg45vk3t1e954et.apps.googleusercontent.com",
           "client_type": 3
         }
