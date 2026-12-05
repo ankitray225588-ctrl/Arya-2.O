@@ -29,6 +29,8 @@ jobs:
 
       - name: Build APK
         run: gradle assembleDebug
+      - name: Show debug signing fingerprints
+        run: gradle :app:signingReport
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
